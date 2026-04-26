@@ -56,7 +56,7 @@ export async function sendHotspotEmail(hotspot: Hotspot & { keyword?: { text: st
     await mailer.sendMail({
       from: process.env.SMTP_USER,
       to: process.env.NOTIFY_EMAIL,
-      subject: `${emoji} 热点监控: ${hotspot.title.slice(0, 50)}`,
+      subject: `${emoji} PulseGate AI: ${hotspot.title.slice(0, 50)}`,
       html: `
         <!DOCTYPE html>
         <html>
@@ -80,7 +80,7 @@ export async function sendHotspotEmail(hotspot: Hotspot & { keyword?: { text: st
           <div class="container">
             <div class="header">
               <h1 style="margin: 0;">${emoji} 发现新热点</h1>
-              <p style="margin: 10px 0 0; opacity: 0.9;">来自热点监控系统</p>
+              <p style="margin: 10px 0 0; opacity: 0.9;">来自 PulseGate AI 智能洞察平台</p>
             </div>
             <div class="content">
               <h2 style="margin-top: 0;">${hotspot.title}</h2>
@@ -133,13 +133,13 @@ export async function sendDigestEmail(hotspots: Hotspot[]): Promise<boolean> {
     await mailer.sendMail({
       from: process.env.SMTP_USER,
       to: process.env.NOTIFY_EMAIL,
-      subject: `📊 热点监控日报 - ${hotspots.length} 条新热点`,
+      subject: `📊 PulseGate AI 日报 - ${hotspots.length} 条新热点`,
       html: `
         <!DOCTYPE html>
         <html>
         <head><meta charset="utf-8"></head>
         <body style="font-family: -apple-system, BlinkMacSystemFont, sans-serif;">
-          <h1>📊 热点监控日报</h1>
+          <h1>📊 PulseGate AI 日报</h1>
           <p>过去 24 小时发现 <strong>${hotspots.length}</strong> 条新热点</p>
           <table style="width: 100%; border-collapse: collapse;">
             <thead>

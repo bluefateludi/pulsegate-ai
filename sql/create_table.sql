@@ -1,5 +1,4 @@
 # 数据库初始化
-# @author <a href="https://codefather.cn">编程导航学习圈</a>
 
 -- 设置字符集
 SET NAMES utf8mb4;
@@ -232,11 +231,11 @@ create table if not exists user_provider_key
 ) comment '用户提供者密钥（BYOK）' collate = utf8mb4_unicode_ci;
 
 -- 初始化用户数据
--- 密码是 12345678（MD5 加密 + 盐值 yupi）
+-- 密码是 12345678（MD5 加密 + 盐值 pulsegate）
 INSERT INTO user (id, userAccount, userPassword, userName, userAvatar, userProfile, userRole, tokenQuota)
-VALUES (1, 'admin', '10670d38ec32fa8102be6a37f8cb52bf', '管理员', 'https://www.codefather.cn/logo.png', '系统管理员', 'admin', -1),
-       (2, 'user', '10670d38ec32fa8102be6a37f8cb52bf', '普通用户', 'https://www.codefather.cn/logo.png', '我是一个普通用户', 'user', 100000),
-       (3, 'test', '10670d38ec32fa8102be6a37f8cb52bf', '测试账号', 'https://www.codefather.cn/logo.png', '这是一个测试账号', 'user', 50000);
+VALUES (1, 'admin', '5bb3064b687a619b28748fb15f66ebd3', '管理员', '', '系统管理员', 'admin', -1),
+       (2, 'user', '5bb3064b687a619b28748fb15f66ebd3', '普通用户', '', '我是一个普通用户', 'user', 100000),
+       (3, 'test', '5bb3064b687a619b28748fb15f66ebd3', '测试账号', '', '这是一个测试账号', 'user', 50000);
 
 -- 初始化模型提供者数据
 INSERT INTO model_provider (providerName, displayName, baseUrl, apiKey, status, priority)

@@ -14,7 +14,7 @@ load_dotenv()
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore", case_sensitive=False)
 
-    app_name: str = "yu-ai-router-python-backend"
+    app_name: str = "pulsegate-ai-gateway"
     app_env: str = Field(default="local")
     app_host: str = "0.0.0.0"
     app_port: int = 8123
@@ -48,7 +48,7 @@ class Settings(BaseSettings):
     stripe_webhook_secret: str = ""
     stripe_success_url: str = "http://localhost:5173/recharge/success"
     stripe_cancel_url: str = "http://localhost:5173/recharge/cancel"
-    encryption_secret_key: str = "yupi-ai-router-secret-key-256"
+    encryption_secret_key: str = "pulsegate-ai-secret-key-256"
     plugin_serpapi_api_key: str = ""
 
     @property

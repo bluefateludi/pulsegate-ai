@@ -1,5 +1,5 @@
 {
-  "name": "yupi-hot-monitor-server",
+  "name": "pulsegate-insight-service",
   "version": "1.0.0",
   "type": "module",
   "main": "dist/index.js",
@@ -17,7 +17,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Real-time trend intelligence service for PulseGate AI",
   "dependencies": {
     "@openrouter/sdk": "^0.5.1",
     "@prisma/client": "^6.19.2",

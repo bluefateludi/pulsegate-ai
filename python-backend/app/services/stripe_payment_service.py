@@ -53,7 +53,7 @@ class StripePaymentService:
                             "currency": "cny",
                             "unit_amount": amount_in_cents,
                             "product_data": {
-                                "name": "Yu AI Router 账户充值",
+                                "name": "PulseGate AI 账户充值",
                                 "description": f"充值金额：¥{amount}",
                             },
                         },

@@ -1,6 +1,6 @@
 import type { AIAnalysis } from '../types.js';
 
-// ========== AI Router integration ==========
+// ========== AI Gateway integration ==========
 
 type RouterResponse<T> = {
   code?: number;
@@ -36,7 +36,7 @@ async function callAiRouter<T>(path: string, body: unknown): Promise<T> {
 
   if (!response.ok) {
     const errorText = await response.text().catch(() => '');
-    throw new Error(`AI Router request failed (${response.status}): ${errorText}`);
+    throw new Error(`AI Gateway request failed (${response.status}): ${errorText}`);
   }
 
   const payload = (await response.json()) as RouterResponse<T>;
@@ -62,7 +62,7 @@ function normalizeAnalysis(data: Partial<AIAnalysis>): AIAnalysis {
 // ========== Query Expansion（查询扩展） ==========
 
 /**
- * 使用 AI Router 将关键词扩展为多个变体，用于文本预过滤。
+ * 使用 AI 网关将关键词扩展为多个变体，用于文本预过滤。
  * 返回扩展后的关键词列表（含原始关键词）。结果会被缓存，同一关键词不会重复调用 AI。
  */
 const expansionCache = new Map<string, string[]>();
@@ -87,7 +87,7 @@ export async function expandKeyword(keyword: string): Promise<string[]> {
       console.log(`  🔍 Query expansion for "${keyword}": ${expanded.length} variants`);
       return expanded;
     } catch (error) {
-      console.error('AI Router query expansion failed:', error);
+      console.error('AI Gateway query expansion failed:', error);
     }
   }
 
@@ -146,14 +146,14 @@ export async function analyzeContent(
       });
       return normalizeAnalysis(result);
     } catch (error) {
-      console.error('AI Router analysis failed:', error);
+      console.error('AI Gateway analysis failed:', error);
     }
   }
 
   return {
     isReal: true,
     relevance: matchResult.matched ? 50 : 20,
-    relevanceReason: 'AI Router 不可用，使用默认分数',
+    relevanceReason: 'AI 网关不可用，使用默认分数',
     keywordMentioned: matchResult.matched,
     importance: 'low',
     summary: content.slice(0, 50) + '...'

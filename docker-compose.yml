@@ -24,7 +24,7 @@ services:
       NODE_ENV: production
       PORT: 3001
       CLIENT_URL: http://localhost
-      DATABASE_URL: file:/app/data/hot-monitor.db
+      DATABASE_URL: file:/app/data/pulsegate.db
       AI_ROUTER_URL: http://python-backend:8123
       AI_ROUTER_INTERNAL_TOKEN: ${INTERNAL_API_TOKEN:-change-me-internal-token}
       TWITTER_API_KEY: ${TWITTER_API_KEY:-}

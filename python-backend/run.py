@@ -17,7 +17,7 @@ ENV_FILE_MAP: dict[str, str] = {
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Start yu-ai-router python backend")
+    parser = argparse.ArgumentParser(description="Start PulseGate AI gateway backend")
     parser.add_argument("--env", choices=tuple(ENV_FILE_MAP.keys()), default="local")
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=8123)

@@ -384,7 +384,7 @@ export async function searchWeibo(query: string): Promise<SearchResult[]> {
       }
     }
 
-    // 如果没有匹配的热搜，返回所有热搜中的前几条作为参考（对于热点监控有价值）
+    // 如果没有匹配的热搜，返回所有热搜中的前几条作为参考（对于趋势洞察有价值）
     if (results.length === 0) {
       console.log(`Weibo hot search: no match for "${query}", returning top trends`);
     } else {

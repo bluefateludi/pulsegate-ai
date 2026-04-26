@@ -211,7 +211,7 @@ function unwrapRouterData<T>(payload: { data?: T } | T): T {
   return payload as T;
 }
 
-// AI Router API
+// AI Gateway API
 export const routerApi = {
   health: async () => unwrapRouterData(await request<{ status?: string } | string>('/health/')),
 

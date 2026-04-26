@@ -144,10 +144,10 @@ function App() {
         setRouterStats(summary.value || null);
       }
       if ([health, models, summary].some(item => item.status === 'rejected')) {
-        setRouterError('部分 AI Router 数据需要登录或后端初始化后才可读取');
+        setRouterError('部分 AI 网关数据需要登录或后端初始化后才可读取');
       }
     } catch (error: any) {
-      setRouterError(error.message || 'AI Router 数据加载失败');
+      setRouterError(error.message || 'AI 网关数据加载失败');
     } finally {
       setIsRouterLoading(false);
     }
@@ -405,8 +405,8 @@ function App() {
                 <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-[#050510] animate-pulse" />
               </div>
               <div>
-                <h1 className="text-lg font-semibold text-white tracking-tight">HotPulse</h1>
-                <p className="text-xs text-slate-500">AI 热点雷达</p>
+                <h1 className="text-lg font-semibold text-white tracking-tight">PulseGate AI</h1>
+                <p className="text-xs text-slate-500">智能热点洞察与多模型网关</p>
               </div>
             </div>
 
@@ -1155,14 +1155,14 @@ function App() {
           </div>
         )}
 
-        {/* AI Router Tab */}
+        {/* AI Gateway Tab */}
         {activeTab === 'router' && (
           <div className="space-y-6">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <h2 className="text-2xl font-bold text-white flex items-center gap-3">
                   <Cpu className="w-6 h-6 text-cyan-400" />
-                  AI Router 控制台
+                  AI 网关控制台
                 </h2>
                 <p className="text-sm text-slate-500 mt-1">统一模型路由、调用统计和热点分析链路</p>
               </div>
@@ -1200,7 +1200,7 @@ function App() {
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
               <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between">
                 <h3 className="font-semibold text-white">活跃模型</h3>
-                <span className="text-xs text-slate-500">来自 Python AI Router</span>
+                <span className="text-xs text-slate-500">来自 PulseGate AI Gateway</span>
               </div>
               <div className="divide-y divide-white/5">
                 {routerModels.length === 0 ? (
